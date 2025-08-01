@@ -1,11 +1,11 @@
 'use client'
-// import node module libraries
 import { Col, Row, Container } from 'react-bootstrap';
 
-// import widget as custom components
+import { useEffect, useState } from 'react';
 import { PageHeading } from 'widgets'
+import { useRouter } from 'node_modules/next/navigation';
+import { getProfile, logout } from 'app/services/authService';
 
-// import sub components
 import {
   AboutMe,
   ActivityFeed,
@@ -16,6 +16,7 @@ import {
 } from 'sub-components'
 
 const Profile = () => {
+
   return (
     <Container fluid className="p-6">
       {/* Page Heading */}
@@ -25,29 +26,29 @@ const Profile = () => {
       <ProfileHeader />
 
       {/* content */}
-      <div className="py-6">
-        <Row>
+      {/* <div className="py-6"> */}
+        {/* <Row> */}
 
           {/* About Me */}
-          <AboutMe />
+          {/* <AboutMe /> */}
 
           {/* Projects Contributions */}
-          <ProjectsContributions />
+          {/* <ProjectsContributions /> */}
 
           {/* Recent From Blog */}
-          <RecentFromBlog />
+          {/* <RecentFromBlog /> */}
 
-          <Col xl={6} lg={12} md={12} xs={12} className="mb-6">
+          {/* <Col xl={6} lg={12} md={12} xs={12} className="mb-6"> */}
 
             {/* My Team */}
-            <MyTeam />
+            {/* <MyTeam /> */}
 
             {/* Activity Feed */}
-            <ActivityFeed />
+            {/* <ActivityFeed /> */}
 
-          </Col>
-        </Row>
-      </div>
+          {/* </Col> */}
+        {/* </Row> */}
+      {/* </div> */}
 
     </Container>
   )

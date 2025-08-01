@@ -1,6 +1,8 @@
+"use client";
+
 // import node module libraries
 import Link from 'next/link';
-import { Fragment } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import {
     Row,
@@ -9,6 +11,9 @@ import {
     Dropdown,
     ListGroup,
 } from 'react-bootstrap';
+import { useRouter } from 'node_modules/next/navigation';
+import { getProfile, logout } from 'app/services/authService';
+
 
 // simple bar scrolling used for notification item scrolling
 import SimpleBar from 'simplebar-react';
@@ -19,8 +24,27 @@ import NotificationList from 'data/Notification';
 
 // import hooks
 import useMounted from 'hooks/useMounted';
+import Profile from 'app/(dashboard)/pages/profile/page';
 
-const QuickMenu = () => {
+export default function QuickMenu() {
+    const router = useRouter();
+    const [profile, setProfile] = useState(null)
+
+    useEffect(() => {
+    getProfile()
+      .then((res) => setProfile(res))
+      .catch(() => {
+        logout();
+        router.push("/authentication/sign-in");
+      });
+  }, [router]);
+
+    const actLogout = () => {
+        logout();
+        router.push("/authentication/sign-in");
+    };
+
+
 
     const hasMounted = useMounted();
     
@@ -85,6 +109,7 @@ const QuickMenu = () => {
                     </Dropdown.Item>
                 </Dropdown.Menu>
             </Dropdown>
+            { profile && (
             <Dropdown as="li" className="ms-2">
                 <Dropdown.Toggle
                     as="a"
@@ -92,7 +117,7 @@ const QuickMenu = () => {
                     className="rounded-circle"
                     id="dropdownUser">
                     <div className="avatar avatar-md avatar-indicators avatar-online">
-                        <Image alt="avatar" src='/images/avatar/avatar-1.jpg' className="rounded-circle" />
+                        <Image alt="avatar" src={profile.avatar} className="rounded-circle" />
                     </div>
                 </Dropdown.Toggle>
                 <Dropdown.Menu
@@ -103,8 +128,9 @@ const QuickMenu = () => {
                     >
                     <Dropdown.Item as="div" className="px-4 pb-0 pt-2" bsPrefix=' '>
                             <div className="lh-1 ">
-                                <h5 className="mb-1"> John E. Grainger</h5>
-                                <Link href="#" className="text-inherit fs-6">View my profile</Link>
+                                {/* <h5 className="mb-1"> John X </h5> */}
+                                <h5 className="mb-1"> { profile.name } </h5>
+                                <Link href="/pages/profile" className="text-inherit fs-6">View my profile</Link>
                             </div>
                             <div className=" dropdown-divider mt-3 mb-2"></div>
                     </Dropdown.Item>
@@ -120,11 +146,12 @@ const QuickMenu = () => {
                     <Dropdown.Item >
                         <i className="fe fe-settings me-2"></i> Account Settings
                     </Dropdown.Item>
-                    <Dropdown.Item>
+                    <Dropdown.Item onClick={actLogout}>
                         <i className="fe fe-power me-2"></i>Sign Out
                     </Dropdown.Item>
                 </Dropdown.Menu>
             </Dropdown>
+            )}
         </ListGroup>
     )}
 
@@ -178,8 +205,8 @@ const QuickMenu = () => {
                     >
                     <Dropdown.Item as="div" className="px-4 pb-0 pt-2" bsPrefix=' '>
                             <div className="lh-1 ">
-                                <h5 className="mb-1"> John E. Grainger</h5>
-                                <Link href="#" className="text-inherit fs-6">View my profile</Link>
+                                <h5 className="mb-1"> { profile }</h5>
+                                <Link href="/pages/profile" className="text-inherit fs-6">View my profile</Link>
                             </div>
                             <div className=" dropdown-divider mt-3 mb-2"></div>
                     </Dropdown.Item>
@@ -210,4 +237,4 @@ const QuickMenu = () => {
     )
 }
 
-export default QuickMenu;
+// export default QuickMenu;

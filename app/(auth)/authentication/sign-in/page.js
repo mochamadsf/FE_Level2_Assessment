@@ -1,5 +1,9 @@
 'use client'
 
+import { useRouter } from 'node_modules/next/navigation';
+import { useState } from 'react';
+import { login } from 'app/services/authService';
+
 // import node module libraries
 import { Row, Col, Card, Form, Button, Image } from 'react-bootstrap';
 import Link from 'next/link';
@@ -7,7 +11,22 @@ import Link from 'next/link';
 // import hooks
 import useMounted from 'hooks/useMounted';
 
-const SignIn = () => {
+export default function SignIn() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const actLogin = async (e) => {
+    e.preventDefault();
+    try {
+      await login(email, password);
+      router.push('/');
+    } catch (error) {
+      setError('coba cek kembali username dan password.')
+    }
+  }
+
   const hasMounted = useMounted();
   return (
     <Row className="align-items-center justify-content-center g-0 min-vh-100">
@@ -22,17 +41,17 @@ const SignIn = () => {
             </div>
             {/* Form */}
             {hasMounted &&
-              <Form>
+              <Form onSubmit={actLogin}>
                 {/* Username */}
                 <Form.Group className="mb-3" controlId="username">
                   <Form.Label>Username or email</Form.Label>
-                  <Form.Control type="email" name="username" placeholder="Enter address here" required="" />
+                  <Form.Control type="email" name="username" placeholder="Enter address here" required="" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </Form.Group>
 
                 {/* Password */}
                 <Form.Group className="mb-3" controlId="password">
                   <Form.Label>Password</Form.Label>
-                  <Form.Control type="password" name="password" placeholder="**************" required="" />
+                  <Form.Control type="password" name="password" placeholder="**************" required="" value={password} onChange={(e) => setPassword(e.target.value)} />
                 </Form.Group>
 
                 {/* Checkbox */}
@@ -43,6 +62,8 @@ const SignIn = () => {
                   </Form.Check>
                 </div>
                 <div>
+                  {error && <p style={{color: 'red'}}>{error}</p>}
+
                   {/* Button */}
                   <div className="d-grid">
                     <Button variant="primary" type="submit">Sign In</Button>
@@ -65,6 +86,3 @@ const SignIn = () => {
     </Row>
   )
 }
-
-
-export default SignIn
